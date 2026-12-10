@@ -68,6 +68,8 @@ A string with invisible characters is shown as it is, then with escapes.
   The other 49 rows:
   - `bn`, `km`, `si` (43): the short pattern has a plain form and an `alt="alphaNextToNumber"` form with a space. In these patterns the symbol stands next to the compact suffix, not next to the number. ICU4J uses the plain form, and the ICU4X result equals the alt form.
   - `sw` (6): the compact patterns have a negative form that ICU4X does not use.
+
+  [compact_currency_patterns.md](compact_currency_patterns.md) checks this difference in all CLDR 49 locales.
 - **`noCurrency` (315)**. In all 500 `noCurrency` rows, the text around the number in the ICU4X result is what CLDR 49's `noCurrency` pattern gives. In the 315 differing rows, the ICU4J value is not. ICU4J takes the symbol out of the standard pattern instead:
   - 260 rows keep the no-break space that stood next to the symbol.
   - 50 `ar-EG` rows also keep the RLM of the standard pattern. The `noCurrency` pattern for `arab` digits is `#,##0.00`.
