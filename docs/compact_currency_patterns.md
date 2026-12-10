@@ -2,7 +2,7 @@
 
 *Draft, written by AI from a local run on 2026-12-10. Not yet reviewed.*
 
-ICU4X formats a compact currency amount in two steps. It formats the number with the compact decimal pattern, then puts the result into the standard currency pattern. In CLDR 49 this gives exactly CLDR's own compact currency pattern in 469 of 657 locales for positive amounts, and in 445 when negative amounts count too.
+ICU4X formats a compact currency amount in two steps. It formats the number with the compact decimal pattern, then puts the result into the standard currency pattern. In CLDR 49 this gives exactly CLDR's own compact currency pattern in 469 of 657 locales for positive amounts, and in 445 when negative amounts count too. Each locale is taken with its default numbering system. Over every numbering system the CLDR JSON has, it is 567 of 778 combinations of locale and numbering system.
 
 In the other locales, the compact currency pattern is in most cases the item that is missing or was not updated. The compact decimal is the odd item in about a dozen locales, listed under cases G and H below.
 
@@ -35,9 +35,11 @@ So the data supports building the pattern. It does not show the compact decimal 
 
 - **Data**: CLDR 49.0.0 JSON, the data ICU4X reads. 657 locales, each with its default numbering system. Magnitudes 10^3 to 10^14, every plural form: 15,299 pattern pairs.
 - **Test**: is CLDR's compact currency pattern equal to the built pattern? Positive form, with a currency symbol. The negative form has its own section.
+- **Counting**: a locale is equal only when every pattern pair is equal. One pair that differs makes it differ: `gl` and `he` differ in a single pair.
 - **Source of each pattern**: the CLDR XML at `release-49`, read with inheritance and draft status. It gives the same value as the JSON for all 657 standard patterns and all 30,598 compact patterns.
 - **Libraries**: ICU4X `main` (`cb3017dc17`) and ICU4J 79.1, both with CLDR 49.
 - **ICU4X's locales**: ICU4X's compiled data is built for the locales with CLDR coverage basic or higher, 542 of the 657.
+- **CLDR 50**: CLDR `main` (`35c3aa341c`, 2026-12-09) has the same 1,148 files in `common/main` as `release-49`, and the same `common/supplemental`. So every number here holds for CLDR 50 as it is now.
 
 ## Where the patterns differ
 
@@ -114,6 +116,32 @@ When these pairs started to differ, for the 18 locales of G and H and for `ps` a
 - **30 locales** (27 in ICU4X's data) have a standard pattern with its own negative form and compact currency patterns with none. ICU4J then puts the minus sign in front of the whole compact pattern. ICU4X uses the negative form of the standard pattern. 21 of these locales differ in nothing else.
 - **`sw`, `sw-CD`, `sw-UG`**: the compact decimal and the compact currency patterns for thousands both have a negative form. ICU4X does not read the negative form of a compact pattern. So -1,200 is `elfu -1.2` (`elfu\u{00A0}-1.2`) in ICU4J and `-elfu 1.2` (`-elfu\u{00A0}1.2`) in ICU4X.
 
+## By locale and numbering system
+
+The CLDR JSON has number formats for a locale's default numbering system, for its native one, and for `latn`. That gives 778 combinations of locale and numbering system: one per locale, and a second one in 121 locales.
+
+| | Combinations | Every pattern pair equal | A pattern pair differs |
+| :--- | ---: | ---: | ---: |
+| Default numbering system | 657 | 469 | 188 |
+| Second numbering system | 121 | 98 | 23 |
+| All | 778 | 567 | 211 |
+
+- **The second system mostly repeats the default one.** 82 of the 121 have the same three patterns as the default system. No locale differs only in its second system.
+- **Not counted**: the XML has number format blocks for 1,118 more combinations, in 60 locale files (`no` has 41 such numbering systems). The JSON does not have them.
+
+The 23 second systems that differ are listed at the end.
+
+### How much of a locale differs
+
+| Part that differs | Combinations | Every pattern pair | Some pattern pairs | One pattern pair |
+| :--- | ---: | ---: | ---: | ---: |
+| Symbol side or spacing | 195 | 180 | 9 | 6 |
+| Compact text | 36 | 6 | 25 | 5 |
+| Any | 211 | 184 | 24 | 3 |
+
+- **Symbol**: almost always every pattern pair, because the standard pattern sets the symbol's place for all magnitudes.
+- **Text**: every pattern pair only in `kea`, `ksh`, `lb`, `se`, `se-FI` and `se-SE`, where the locale's own compact currency patterns are provisional. In the other locales it is one pattern pair (`fa`, `fa-AF`, `he`) up to 18 (`es-GT`, `fy`, `ug`).
+
 ## What a user sees
 
 The standard notation is the same in both libraries. The compact notation is not.
@@ -153,11 +181,12 @@ For CLDR:
 | Ticket | What it has |
 | :--- | :--- |
 | [CLDR-19112](https://unicode-org.atlassian.net/browse/CLDR-19112), [CLDR-18946](https://unicode-org.atlassian.net/browse/CLDR-18946) | Compact currency as constructed data, hidden from the Survey Tool. CLDR-19112 is accepted for CLDR 50. |
+| [CLDR-19953](https://unicode-org.atlassian.net/browse/CLDR-19953) | The compact part differences of G, H and `ps`, row by row, for a vetter's review. Filed on 2026-12-10. |
 | [CLDR-19905](https://unicode-org.atlassian.net/browse/CLDR-19905) | Audit of the `alphaNextToNumber` patterns. Has `ak`, `xh` and `mn` at 10^14. |
 | [CLDR-10718](https://unicode-org.atlassian.net/browse/CLDR-10718), [CLDR-18009](https://unicode-org.atlassian.net/browse/CLDR-18009) | The sign in compact currency (`nl`, `en_NL`, `es_PY`). |
 | [CLDR-19617](https://unicode-org.atlassian.net/browse/CLDR-19617), [CLDR-19631](https://unicode-org.atlassian.net/browse/CLDR-19631) | The proposal to build compact currency from the two patterns. CLDR-19631 has the differences of July 2026: `fa`, `no`. |
 
-No CLDR ticket was found for the other compact part differences of cases G and H (searched on 2026-12-10).
+Before CLDR-19953, no CLDR ticket had the other compact part differences of cases G and H (searched on 2026-12-10).
 
 ## The 827 conformance rows
 
@@ -191,6 +220,8 @@ The scripts are not part of this change.
 4. For the provisional compact currency patterns: find the commit that first added a block of them to each locale file (`git log -S` up to `release-49`). In 69 of 71 files it is "CLDR-5390 added constructed data, marked as provisional" (2015). 807 of the 1,368 provisional patterns in these files still have the value of that commit.
 5. CLDR's construction: read `GenerateDerivedMain.java` at `release-49`.
 6. For the 20 locales of G, H and `ps`: read the three patterns before and after CLDR's regeneration (`e2e3ca6e68`), before and after the Survey Tool import of CLDR 49 (`03725842ae`), and at `release-49`.
+7. For each locale and each numbering system in the JSON: the same comparison, with the values read from the XML and checked against the JSON.
+8. CLDR `main`: compare the git hashes of the files in `common/main` and `common/supplemental` at `35c3aa341c` with `release-49`.
 
 </details>
 
@@ -301,5 +332,39 @@ In ICU4X's data (9): `as`, `fa`, `fa-AF`, `fo`, `fo-DK`, `he`, `kek`, `mk`, `mn`
 | H | `he` | 10^3, plural form `one` | `0K‏`, `0K\u{200F}` | `‏0 א׳‏ ‏¤`, `\u{200F}0\u{00A0}א׳\u{200F}\u{00A0}\u{200F}¤` | The other plural forms have `K` in both. |
 | H | `kek` | 10^9 to 10^11 | `0M'.'M'.'` | `¤0 M'.'M'.'`, `¤0\u{00A0}M'.'M'.'` | Below 10^9 the compact currency has the space after the symbol. |
 | H | `fa`, `fa-AF` | 10^3, plural form `one` | `0 هزار`, `0\u{00A0}هزار` | `0K¤` | The `other` form has the same text as the decimal. |
+
+</details>
+
+<details>
+<summary>The 23 second numbering systems that differ</summary>
+
+- Equal in the second system and not in the default one: `latn` in `sd`, `sd-Arab`, `ckb` and `ckb-IR`, and `tamldec` in `ta`, `ta-LK`, `ta-MY` and `ta-SG`.
+- The JSON has no compact currency patterns under `arab`. The 32 `arab` combinations are compared with the `latn` ones of the same locale, which is what ICU4J uses.
+
+| Locale | Numbering system | Pattern pairs that differ | Part |
+| :--- | :--- | ---: | :--- |
+| `as` | `latn` | 2 of 24 | text |
+| `bho` | `latn` | 12 of 12 | symbol |
+| `bn-IN` | `beng` | 24 of 24 | symbol |
+| `ccp` | `latn` | 6 of 12 | symbol |
+| `ccp-IN` | `latn` | 6 of 12 | symbol |
+| `doi` | `deva` | 12 of 12 | symbol |
+| `dz` | `latn` | 12 of 12 | symbol |
+| `fa` | `latn` | 1 of 24 | symbol and text |
+| `fa-AF` | `latn` | 24 of 24 | symbol and text |
+| `ks` | `latn` | 12 of 12 | symbol |
+| `ks-Arab` | `latn` | 12 of 12 | symbol |
+| `kxv-Deva` | `deva` | 12 of 12 | symbol |
+| `kxv-Orya` | `orya` | 12 of 12 | symbol |
+| `kxv-Telu` | `telu` | 12 of 12 | symbol |
+| `ps` | `latn` | 11 of 21 | text |
+| `ps-PK` | `latn` | 11 of 21 | text |
+| `sa` | `latn` | 12 of 12 | symbol |
+| `sat` | `latn` | 6 of 16 | symbol and text |
+| `sat-Olck` | `latn` | 6 of 16 | symbol and text |
+| `ug` | `arabext` | 21 of 21 | symbol and text |
+| `vai` | `vaii` | 12 of 12 | symbol |
+| `vai-Latn` | `vaii` | 12 of 12 | symbol |
+| `vai-Vaii` | `vaii` | 12 of 12 | symbol |
 
 </details>
