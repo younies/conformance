@@ -18,15 +18,15 @@ This follows up on the 827 "compact patterns" rows of [currency_fmt_icu4x.md](cu
 
 Below, the **built pattern** is the standard currency pattern with the compact decimal pattern in place of the number. In `en` it is `¤0K`, the same as CLDR's compact currency pattern.
 
-TR35 describes formatting from the compact currency pattern ([Compact Number Formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Compact_Number_Formats)). Building the pattern is what the compact currency work in [CLDR-19617](https://unicode-org.atlassian.net/browse/CLDR-19617) proposes.
+TR35 describes formatting from the compact currency pattern ([Compact Number Formats](https://www.unicode.org/reports/tr35/tr35-numbers.html#Compact_Number_Formats)). CLDR builds that pattern the same way as ICU4X: its tool `GenerateDerivedMain` puts the compact decimal pattern into the currency pattern ([CLDR-18840](https://unicode-org.atlassian.net/browse/CLDR-18840), August 2025). [CLDR-19112](https://unicode-org.atlassian.net/browse/CLDR-19112), accepted for CLDR 50, is to mark compact currency as constructed data, test that the data matches, and put the construction in the spec.
 
 ## Short answer
 
 - **The `0` pattern is not a cause.** `0` means "no compact form for this magnitude". 73 pattern pairs in 21 locales have it, always in both the compact decimal and the compact currency pattern. In `de`, 1,200 EUR is `1200 €` (`1200\u{00A0}€`) in both libraries.
 - **ICU4X's plain compact numbers match ICU4J's.** They are the same in all 527 locales checked. The one exception is negative thousands in `sw`.
 - **CLDR mostly ships the built pattern.** 12,392 of 15,226 pattern pairs are equal (81.4%). 188 locales have a pair that differs.
-- **Where they differ, the compact currency pattern is usually the inherited item.** In 160 of the 188 locales it is root's `¤ 0K` or a parent language's pattern. The standard pattern or the compact decimal is the locale's own.
-- **92 locales differ only because their own compact patterns are provisional or unconfirmed.** CLDR JSON and ICU do not ship such data. With it, every pair in these locales is equal.
+- **Where they differ, the compact currency pattern is usually the inherited item.** In 160 of the 188 locales it is root's `¤ 0K` (`¤\u{00A0}0K`) or a parent language's pattern. The standard pattern or the compact decimal is the locale's own.
+- **92 locales differ only because their own compact patterns are provisional or unconfirmed.** CLDR JSON and ICU do not ship such data. With it, every pair in these locales is equal. CLDR first added these patterns itself in 2015, as constructed data marked provisional ([CLDR-5390](https://unicode-org.atlassian.net/browse/CLDR-5390)), in 69 of the 71 locale files.
 - **Most differences are about the symbol and the sign, not the compact text.** 175 locales differ in the side of the symbol or the spacing next to it, and 30 in the negative form. The compact decimal has no say in either. 28 locales differ in the compact text.
 
 So the data supports building the pattern. It does not show the compact decimal as the main cause.
@@ -61,9 +61,9 @@ In the tables, a pattern with special spaces or marks is shown as it is, then wi
 
 | Case | Locales | In ICU4X's data |
 | :--- | ---: | ---: |
-| **A.** Compact currency is root's `¤ 0K`. The standard pattern is the language's own. | 119 | 31 |
+| **A.** Compact currency is root's `¤ 0K` (`¤\u{00A0}0K`). The standard pattern is the language's own. | 119 | 31 |
 | **B.** Compact currency comes from the base language. A regional locale changed the standard pattern. | 38 | 38 |
-| **C.** The standard pattern is root's `¤ #,##0.00`. Compact currency is the language's own. | 10 | 10 |
+| **C.** The standard pattern is root's `¤ #,##0.00` (`¤\u{00A0}#,##0.00`). Compact currency is the language's own. | 10 | 10 |
 | **D.** The standard pattern is for `arab` or `arabext` digits. Compact currency exists only for `latn`. | 6 | 6 |
 | **E.** Both are the locale's own. | 2 | 2 |
 
@@ -86,7 +86,7 @@ In the tables, a pattern with special spaces or marks is shown as it is, then wi
 
 | Case | Locales | In ICU4X's data |
 | :--- | ---: | ---: |
-| **F.** Compact currency is root's `¤ 0K`. The compact decimal is the language's own. | 10 | 7 |
+| **F.** Compact currency is root's `¤ 0K` (`¤\u{00A0}0K`). The compact decimal is the language's own. | 10 | 7 |
 | **G.** The compact decimal is root's or a parent's. Compact currency is the locale's own. | 9 | 8 |
 | **H.** Both are the locale's own. They differ at a few magnitudes. | 9 | 9 |
 
@@ -102,6 +102,12 @@ In the tables, a pattern with special spaces or marks is shown as it is, then wi
 | H | `fo`, 10^8 | `#,##0.00 ¤`, `#,##0.00\u{00A0}¤` | `000 mió`, `000\u{00A0}mió` | `000 mió'.' ¤`, `000\u{00A0}mió'.'\u{00A0}¤` | `000 mió ¤`, `000\u{00A0}mió\u{00A0}¤` |
 
 The table of all 28 locales is at the end.
+
+When these pairs started to differ, for the 18 locales of G and H and for `ps` and `ps-PK`:
+
+- **August 2025**: CLDR regenerated the compact currency patterns from the compact decimal patterns. After that, the pairs had the same text in 15 of the 20 locales.
+- **July 2026**: the Survey Tool data of CLDR 49 changed one pattern and not the other. The compact currency changed in `ak`, `fa`, `fa-AF`, `he`, `mi`, `mk`, `quc`, `xh`. The compact decimal changed in `as`, `fo`, `fo-DK`, `ps`, `ps-PK`. Both changed, to different text, in `kek` and `mn`.
+- **The other 5**: in `kab`, the regeneration built the compact currency from an unconfirmed compact decimal and wrote it as approved, so only the currency pattern is shipped. `es-GT`, `es-PE`, `sat`, `sat-Olck` differed before it. Their files have no compact decimal patterns, so the regeneration skipped them.
 
 ### Sign
 
@@ -132,16 +138,26 @@ In each row, ICU4X's compact form puts the symbol and the sign where the standar
 
 For ICU4X:
 
-- The data gives no reason to switch to CLDR's compact currency patterns. Where the built result differs from ICU4J, it agrees with the same locale's standard currency format and plain compact numbers.
+- Keep building the pattern. CLDR constructs these patterns the same way (CLDR-18840) and plans to put the construction in the spec (CLDR-19112). Where the result differs from ICU4J, it agrees with the same locale's standard currency format and plain compact numbers.
 - One gap in the compact decimal: the negative form of a compact pattern is not read (`sw`).
-- In cases C, E and H (19 locales), the built pattern is not what the locale's vetters entered for compact currency. These need an answer from CLDR first.
 
 For CLDR:
 
-- **A, F**: the patterns only lack confirmation. With a built pattern, these locales need no compact currency data.
-- **B, D, sign**: the compact currency data does not carry what the standard pattern says (a regional pattern, `arab` digits, the negative form). A built pattern takes it from there.
-- **C, E, H**: a vetter has to say which side is right.
-- **G**: the compact decimal needs a check against the compact currency text.
+- **A, F**: in 92 of the 122 locales, the locale's own compact currency patterns equal the constructed ones but are provisional or unconfirmed, so root's patterns are shipped instead.
+- **B, D, sign**: the construction did not reach these. The tool builds compact currency only where the locale file has compact decimal patterns, and only the positive form. The files of B, and of 25 more locales of A, have none. CLDR has no compact currency patterns for `arab` digits.
+- **C, E, G, H** (25 locales): the locale's own compact currency differs from the constructed pattern. A vetter has to say which side is right before the patterns are constructed again.
+- **G, H**: most of these differences are newer than the regeneration and came with Survey Tool data. CLDR-19112 plans to hide the constructed patterns from the Survey Tool and to test them.
+
+## Related CLDR tickets
+
+| Ticket | What it has |
+| :--- | :--- |
+| [CLDR-19112](https://unicode-org.atlassian.net/browse/CLDR-19112), [CLDR-18946](https://unicode-org.atlassian.net/browse/CLDR-18946) | Compact currency as constructed data, hidden from the Survey Tool. CLDR-19112 is accepted for CLDR 50. |
+| [CLDR-19905](https://unicode-org.atlassian.net/browse/CLDR-19905) | Audit of the `alphaNextToNumber` patterns. Has `ak`, `xh` and `mn` at 10^14. |
+| [CLDR-10718](https://unicode-org.atlassian.net/browse/CLDR-10718), [CLDR-18009](https://unicode-org.atlassian.net/browse/CLDR-18009) | The sign in compact currency (`nl`, `en_NL`, `es_PY`). |
+| [CLDR-19617](https://unicode-org.atlassian.net/browse/CLDR-19617), [CLDR-19631](https://unicode-org.atlassian.net/browse/CLDR-19631) | The proposal to build compact currency from the two patterns. CLDR-19631 has the differences of July 2026: `fa`, `no`. |
+
+No CLDR ticket was found for the other compact part differences of cases G and H (searched on 2026-12-10).
 
 ## The 827 conformance rows
 
@@ -161,7 +177,6 @@ The test data has few magnitudes per locale. `as`, `de-CH`, `gl` and `mk` are in
 - Amounts shown with an ISO code or a letter symbol (the `alt="alphaNextToNumber"` forms), accounting, long compact forms, other numbering systems.
 - Per-currency patterns. CLDR 49 has 8 of them, for example EUR in `en-150`, which is why the `en-DE` row above uses GBP. ICU4J uses them and ICU4X does not read them. The comparison uses the general patterns.
 - Which text is right in a locale. The data shows where each value comes from, not what a speaker expects.
-- Whether the CLDR bugs already filed for the CLDR-19617 work cover some of these locales.
 
 ## Details
 
@@ -173,6 +188,9 @@ The scripts are not part of this change.
 1. For each locale, magnitude and plural form: read the three patterns from the CLDR 49.0.0 JSON, build the pattern, compare.
 2. For each pattern: find the locale file it comes from in the `release-49` XML. Elements with `draft="provisional"` or `draft="unconfirmed"` are skipped, as CLDR JSON and ICU do. They are kept aside to see what the locale would have with them.
 3. Format 1.2 x 10^3 to 1.2 x 10^14, positive and negative, in every locale with ICU4X and ICU4J, as a plain number and with EUR. Compare the text around the digits. Only locales that both libraries have data for are compared. For EUR, a locale also needs the same standard notation in both and a symbol without letters.
+4. For the provisional compact currency patterns: find the commit that first added a block of them to each locale file (`git log -S` up to `release-49`). In 69 of 71 files it is "CLDR-5390 added constructed data, marked as provisional" (2015). 807 of the 1,368 provisional patterns in these files still have the value of that commit.
+5. CLDR's construction: read `GenerateDerivedMain.java` at `release-49`.
+6. For the 20 locales of G, H and `ps`: read the three patterns before and after CLDR's regeneration (`e2e3ca6e68`), before and after the Survey Tool import of CLDR 49 (`03725842ae`), and at `release-49`.
 
 </details>
 
