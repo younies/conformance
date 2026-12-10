@@ -11,6 +11,7 @@ ICU4X 2.4.0 and ICU4X `main` (`cb3017dc17`) give the same output on every row.
 - **Data**: the 10 TSV files at the head of [cldr#6302](https://github.com/unicode-org/cldr/pull/6302) (`73ca395f0d`), copied to [testgen/icu79/currency](../testgen/icu79/currency). 27,138 rows, 106 locales, 153 currencies. The expected values come from ICU4J 79.1.
 - **ICU4X**: release 2.4.0 from crates.io, and `main` at `cb3017dc17`. Both carry CLDR 49.0.0 data.
 - **Pipeline**: the test generator, the test driver and the verifier of this repository, with a new test type `currency_fmt`.
+- **CLDR data for the causes**: CLDR 49, from the `release-49` tag and the 49.0.0 JSON. Some patterns in the `release-49` XML are provisional or unconfirmed, and they are not in the JSON.
 
 ## Results by format
 
@@ -29,7 +30,7 @@ Every differing row is assigned to one cause.
 | ---: | :--- | :--- |
 | 1,187 | Compact: ICU4X rounds to the currency's fraction digits before it compacts | ICU4X code |
 | 827 | Compact: ICU4X does not use CLDR's compact currency patterns | ICU4X code, CLDR patterns |
-| 315 | `noCurrency`: mostly a no-break space that ICU4J leaves behind | CLDR patterns |
+| 315 | `noCurrency`: ICU4X uses CLDR's `noCurrency` pattern, ICU4J does not | CLDR 49 JSON, all 500 rows |
 | 168 | Ties: ICU4J rounds half-even, ICU4X half-expand | ICU4X code |
 | 154 | Symbol: CLDR has the ISO code as the symbol, ICU4X shows a parent's symbol | CLDR 49 data |
 | 49 | Name: the locale's `unitPattern` is not used | ICU4X code, CLDR patterns |
@@ -58,16 +59,19 @@ A string with invisible characters is shown as it is, then with escapes.
 ### Notes on the causes
 
 - **Compact rounding (1,187)**. ICU4X applies the currency precision first, then compacts. ICU4J applies compact rounding. 706 rows have an input below 1. The other 481 are `1.2` with a zero-digit currency.
-- **Compact patterns (827)**. ICU4X combines the decimal compact pattern with the standard currency pattern. ICU4J uses the short `currencyFormats` patterns. For `ar`, the short pattern has no negative form, so ICU4J puts the sign before the RLM. The standard pattern has one, so ICU4X puts it after. The same cause shows up five ways:
-  - Sign and RLM order in `ar` and `he`: 684
-  - Sign position in `fy`, `lo`, `nl`, `sw`: 48
-  - Spacing in `bn`, `km`, `si`, `ha`, `fa`, `ta`: 53
-  - A different suffix in `fy` and `ps`: 24
-  - Currency on the other side in `sd` and `mn`: 18
-- **`noCurrency` (315)**. Three groups:
-  - 260 rows differ only by the no-break space ICU4J keeps where the symbol was. CLDR's `alt="noCurrency"` patterns have no such space (checked for root, `ar`, `de` and `fy`).
-  - 50 `ar-EG` rows also lack the RLM in ICU4X. CLDR's `ar` pattern has it.
-  - 5 `fy` accounting negatives: ICU4X gives `1.230,05-`. CLDR's pattern is `(#,##0.00)`.
+- **Compact patterns (827)**. ICU4X combines the decimal compact pattern with the standard currency pattern. ICU4J uses the short `currencyFormats` patterns. In 778 of these rows, CLDR 49's short currency pattern disagrees with the same locale's standard currency pattern or decimal compact pattern:
+  - The short pattern has no negative form and the standard pattern has one (`ar`, `he`, `fy`, `nl`, `lo`): 726. For `ar`, ICU4J puts the sign before the RLM, and ICU4X puts it after, as the standard pattern does.
+  - The currency suffix is not localized and the decimal one is (`fy`, `ps`): 24
+  - The symbol is on the other side of the number (`sd`, `mn`): 18
+  - Spacing between the symbol and the number differs (`ha`, `fa`, `ta`): 10
+
+  The other 49 rows:
+  - `bn`, `km`, `si` (43): the short pattern has a plain form and an `alt="alphaNextToNumber"` form with a space. In these patterns the symbol stands next to the compact suffix, not next to the number. ICU4J uses the plain form, and the ICU4X result equals the alt form.
+  - `sw` (6): the compact patterns have a negative form that ICU4X does not use.
+- **`noCurrency` (315)**. In all 500 `noCurrency` rows, the text around the number in the ICU4X result is what CLDR 49's `noCurrency` pattern gives. In the 315 differing rows, the ICU4J value is not. ICU4J takes the symbol out of the standard pattern instead:
+  - 260 rows keep the no-break space that stood next to the symbol.
+  - 50 `ar-EG` rows also keep the RLM of the standard pattern. The `noCurrency` pattern for `arab` digits is `#,##0.00`.
+  - 5 `fy` accounting negatives keep the parentheses. The accounting `noCurrency` pattern of `fy` is `#,##0.00;#,##0.00-`.
 - **Ties (168)**. Inputs 0.125 and 0.005 with a two-digit currency, in `en`, `ar` and `de`.
 - **Symbol (154)**. In CLDR 49 the symbol of these locale and currency pairs is the ISO code itself. ICU4J shows the ISO code. ICU4X shows the symbol of a parent locale. The open ICU4X PR [#8652](https://github.com/unicode-org/icu4x/pull/8652) is about this case. It was not tested in this run. 7 of the rows also have the compact rounding difference.
   - `<symbol>` is the ISO code: 97 rows (`de_CH` EUR, `es_419` EUR and USD, `pl` GBP and others)
