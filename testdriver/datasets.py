@@ -54,6 +54,7 @@ class ICUVersion(Enum):
   ICU76 = "76"
   ICU77 = "77"
   ICU78 = "78"
+  ICU79 = "79"
 
 # TODO: Consider adding a trunk version for testing ICU / CLDR before
 # a complete release.
@@ -81,6 +82,7 @@ class CLDRVersion(Enum):
   CLDR46 = "46"
   CLDR47 = "47"
   CLDR48 = "48"
+  CLDR49 = "49"
 
 def latestCldrVersion():
   return CLDRVersion.CLDR43  # TODO: Fix this
@@ -103,6 +105,7 @@ cldr_icu_map = {
     CLDRVersion.CLDR46: [ICUVersion.ICU76],
     CLDRVersion.CLDR47: [ICUVersion.ICU77],
     CLDRVersion.CLDR48: [ICUVersion.ICU78],
+    CLDRVersion.CLDR49: [ICUVersion.ICU79],
 }
 
 # TODO: Can this be added to a configuration file?
@@ -255,6 +258,7 @@ class RustVersion(Enum):
   Rust1_2_0 = "1.2.0"
   Rust2_1 = "2.1"
   Rust2_2 = "2.2"
+  Rust2_4 = "2.4"
 
 class CppVersion(Enum):
   Cpp = "1.0"
@@ -282,6 +286,7 @@ IcuVersionToExecutorMap = {
     'icu4x': {
         '71': ['1.61.0'],
         '78': ['2.1', '2.2'],
+        '79': ['2.4'],
     },
     'dart': {},
     'icu4c': {},
@@ -316,7 +321,8 @@ ICU4XVersionMap = {
     '1.0': '71.1',
     '1.61.0': '71.1',
     '2.1': '78.3',
-    '2.2': '78.3'
+    '2.2': '78.3',
+    '2.4': '79.1'
 }
 
 ICUVersionMap = {
@@ -429,6 +435,9 @@ allExecutors.addSystem(system, RustVersion.Rust2_1,
 allExecutors.addSystem(system, RustVersion.Rust2_2,
                        '../executors/rust/target/release/executor',
                        CLDRVersion.CLDR48, versionICU=ICUVersion.ICU78)
+allExecutors.addSystem(system, RustVersion.Rust2_4,
+                       '../executors/rust/target/release/executor',
+                       CLDRVersion.CLDR49, versionICU=ICUVersion.ICU79)
 
 system = ExecutorLang.CPP.value
 allExecutors.addSystem(
