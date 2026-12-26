@@ -97,7 +97,7 @@ Line is the line of `behaviours.tsv`. The value of the behaviour is from the des
 ## Found on the way
 
 - **The open ICU4X drafts.** With [icu4x#9055](https://github.com/unicode-org/icu4x/pull/9055) (`709be99191`) the 3 name tests pass: 155 of 178. [icu4x#9056](https://github.com/unicode-org/icu4x/pull/9056) (`a7ee7e886b`), on top of it, changes no test. On the flagged lines it changes two values, both where the spec can be read both ways: `km` CHF becomes the ICU4J value, and `id` IDR the behaviour's value.
-- **`main` moved.** This change moves `executors/rust/main` from `cb3017dc17` to `b7d4019264`, because cash rounding is newer than the old commit. The two earlier reports were run at the old one. At the new one, `main` matches 24,536 of the 27,138 rows of `currency_fmt` (2.4.0: 24,388), and 7,059 of the 7,140 rows of `cldr_decimal_fmt` that it can run (2.4.0: 6,898).
+- **`main` moved.** For this run, `executors/rust/main` moved from `cb3017dc17` to `b7d4019264` in a change of its own, because cash rounding is newer than the old commit. The two earlier reports were run at the old one. At the new one, `main` matches 24,536 of the 27,138 rows of `currency_fmt` (2.4.0: 24,388), and 7,059 of the 7,140 rows of `cldr_decimal_fmt` that it can run (2.4.0: 6,898).
 - **What the bulk currency data does not reach.** Four of the causes above show in no row of `currency_fmt`. It has no `cf` keyword and no EEK row. Its `ml`, `mr`, `or` and `ta` rows have only the amounts 1.2 and -1230.05, which are too small to show the grouping. Its 20 rows with a symbol that ends with a combining mark (`ne` NPR) match. It has no cash, precision or plus sign input either.
 - **What the behaviours do not reach.** The largest cause in the bulk data is compact rounding of small amounts: 0.0083 USD, or 1.2 in a currency without fraction digits ([currency_fmt_icu4x.md](currency_fmt_icu4x.md)). No behaviour test has such an amount.
 
@@ -105,7 +105,6 @@ Line is the line of `behaviours.tsv`. The value of the behaviour is from the des
 
 - Data and generator: [testgen/icu79/currency/behaviours](../testgen/icu79/currency/behaviours), [currency_fmt_behaviours.py](../testgen/generators/currency_fmt_behaviours.py)
 - ICU4X executor code: [currencyfmt.rs](../executors/rust/src/currencyfmt.rs) runs both currency test types. It takes cash rounding, and reports the precision and sign options as unsupported.
-- Executor: [executors/rust/main](../executors/rust/main) at `b7d4019264`, where the accounting option has a new name
 - Schemas: [schema/currency_fmt_behaviours](../schema/currency_fmt_behaviours)
 - Small edits that register the test type
 
