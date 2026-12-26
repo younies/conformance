@@ -99,7 +99,7 @@ pub fn main() -> io::Result<()> {
         run_currency_fmt_test: |json_obj| {
             Ok(json!({
                 "label": json_obj["label"],
-                "unsupported": "currency_fmt needs ICU4X 2.4 or later",
+                "unsupported": "the currency tests need ICU4X 2.4 or later",
                 "error_type": "unsupported",
             }))
         },
@@ -179,7 +179,7 @@ pub fn run_all_tests(fns: ExecutorFns) -> io::Result<()> {
                 (fns.run_cldr_decimal_fmt_test)(&json_info)
             } else if test_type == "collation" {
                 (fns.run_collation_test)(&json_info)
-            } else if test_type == "currency_fmt" {
+            } else if (test_type == "currency_fmt") || (test_type == "currency_fmt_behaviours") {
                 (fns.run_currency_fmt_test)(&json_info)
             } else if (test_type == "decimal_fmt") || (test_type == "number_fmt") {
                 (fns.run_numberformat_test)(&json_info)
