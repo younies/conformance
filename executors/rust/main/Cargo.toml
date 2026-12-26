@@ -11,22 +11,22 @@ edition = "2021"
 log = "0.4"
 env_logger = "0.9.1"
 
-icu_provider = { git = "https://github.com/unicode-org/icu4x", rev = "cb3017dc17505ca7ddb5703ced328643d92929c9" }
+icu_provider = { git = "https://github.com/unicode-org/icu4x", rev = "b7d4019264adaef61e8f249ea06df079a38ea0ad" }
 
 json = "0.12.4"
 serde = "1.0.171"
 serde_json = "1.0.100"
 rustc_version_runtime = "0.1.*"
 
-icu = { git = "https://github.com/unicode-org/icu4x", rev = "cb3017dc17505ca7ddb5703ced328643d92929c9", features = ["serde", "compiled_data", "unstable"] }
+icu = { git = "https://github.com/unicode-org/icu4x", rev = "b7d4019264adaef61e8f249ea06df079a38ea0ad", features = ["serde", "compiled_data", "unstable"] }
 
-fixed_decimal = { git = "https://github.com/unicode-org/icu4x", rev = "cb3017dc17505ca7ddb5703ced328643d92929c9" }
-writeable = { git = "https://github.com/unicode-org/icu4x", rev = "cb3017dc17505ca7ddb5703ced328643d92929c9" }
+fixed_decimal = { git = "https://github.com/unicode-org/icu4x", rev = "b7d4019264adaef61e8f249ea06df079a38ea0ad" }
+writeable = { git = "https://github.com/unicode-org/icu4x", rev = "b7d4019264adaef61e8f249ea06df079a38ea0ad" }
 
-ixdtf = { git = "https://github.com/unicode-org/icu4x", rev = "cb3017dc17505ca7ddb5703ced328643d92929c9" }
-tinystr = { git = "https://github.com/unicode-org/icu4x", rev = "cb3017dc17505ca7ddb5703ced328643d92929c9" }
+ixdtf = { git = "https://github.com/unicode-org/icu4x", rev = "b7d4019264adaef61e8f249ea06df079a38ea0ad" }
+tinystr = { git = "https://github.com/unicode-org/icu4x", rev = "b7d4019264adaef61e8f249ea06df079a38ea0ad" }
 
 [build-dependencies]
 cargo_metadata = "0.18"
-icu_provider_source = { git = "https://github.com/unicode-org/icu4x", rev = "cb3017dc17505ca7ddb5703ced328643d92929c9", default-features = false }
+icu_provider_source = { git = "https://github.com/unicode-org/icu4x", rev = "b7d4019264adaef61e8f249ea06df079a38ea0ad", default-features = false }
 serde_json = "1"

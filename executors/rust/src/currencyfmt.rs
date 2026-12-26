@@ -8,7 +8,11 @@ use fixed_decimal::Decimal;
 use icu::experimental::dimension::currency::formatter::{
     CurrencyFormatter, CurrencyFormatterPreferences,
 };
-use icu::experimental::dimension::currency::options::{CurrencyFormatterOptions, CurrencyUsage};
+use icu::experimental::dimension::currency::options::CurrencyFormatterOptions;
+#[cfg(not(ver = "2.4"))]
+use icu::experimental::dimension::currency::options::CurrencySign;
+#[cfg(ver = "2.4")]
+use icu::experimental::dimension::currency::options::CurrencyUsage;
 use icu::experimental::dimension::currency::CurrencyType;
 use serde::Deserialize;
 use serde_json::{json, Value};
@@ -96,7 +100,15 @@ pub fn run_currency_fmt_test(json_obj: &Value) -> Result<Value, String> {
     };
     let mut formatter_options = CurrencyFormatterOptions::default();
     if accounting {
-        formatter_options.usage = CurrencyUsage::Accounting;
+        // In ICU4X 2.4 the accounting format is a CurrencyUsage.
+        #[cfg(ver = "2.4")]
+        {
+            formatter_options.usage = CurrencyUsage::Accounting;
+        }
+        #[cfg(not(ver = "2.4"))]
+        {
+            formatter_options.sign = CurrencySign::Accounting;
+        }
     }
 
     let notation = match (
