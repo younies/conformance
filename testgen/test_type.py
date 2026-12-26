@@ -5,6 +5,7 @@ class TestType(str, Enum):
     CLDR_DECIMAL_FMT = "cldr_decimal_fmt"
     COLLATION = "collation"
     CURRENCY_FMT = "currency_fmt"
+    CURRENCY_FMT_BEHAVIOURS = "currency_fmt_behaviours"
     DATETIME_FMT = "datetime_fmt"
     LANG_NAMES = "lang_names"
     LIKELY_SUBTAGS = "likely_subtags"
