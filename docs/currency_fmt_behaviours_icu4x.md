@@ -1,8 +1,8 @@
 # ICU4X currency formatter and the CLDR currency behaviours
 
-*Draft, written by AI from a local run on 2026-12-26. Not yet reviewed.*
+*Draft, written by AI from a local run on 2026-12-27. Not yet reviewed.*
 
-ICU4X `main` passes 152 of the 178 tests from the CLDR currency behaviours (85.4%). 16 tests differ, and 10 need an option that the formatter does not have. The release 2.4.0 passes 133 (74.7%).
+ICU4X `main` passes 154 of the 178 tests from the CLDR currency behaviours (86.5%). 18 tests differ, and 6 need an option that the formatter does not have. The release 2.4.0 passes 135 (75.8%).
 
 ## What was run
 
@@ -16,11 +16,11 @@ ICU4X `main` passes 152 of the 178 tests from the CLDR currency behaviours (85.4
 
 | ICU4X | Tests | Pass | Differ | Unsupported |
 | :--- | ---: | ---: | ---: | ---: |
-| 2.4.0 | 178 | 133 (74.7%) | 27 | 18 |
-| `main` (`b7d4019264`) | 178 | 152 (85.4%) | 16 | 10 |
+| 2.4.0 | 178 | 135 (75.8%) | 29 | 14 |
+| `main` (`b7d4019264`) | 178 | 154 (86.5%) | 18 | 6 |
 
 - A test is unsupported when ICU4X has no option for one of its inputs.
-- By behaviour, on `main`: 86 of the 107 behaviours pass all their tests, 13 have a test that differs, and 8 have an unsupported test.
+- By behaviour, on `main`: 87 of the 107 behaviours pass all their tests, 15 have a test that differs, and 5 have an unsupported test.
 
 ## Why tests differ on `main`
 
@@ -31,6 +31,7 @@ Every differing test is assigned to one cause. A string with invisible character
 | 6 | The `cf` keyword of the locale is not read | `en-US-u-cf-account` USD -3.27 | `($3.27)` | `-$3.27` |
 | 3 | Name: the locale's `unitPattern` is not used | `ro` JPY 20, name | `20 de yeni japonezi` | `20 yeni japonezi` |
 | 2 | Ties: ICU4X rounds half-expand, UTS #35 half-even | `en` USD 1.125 | `$1.12` | `$1.13` |
+| 2 | The plus sign is not put where the pattern has the minus sign | `de-CH` CHF 3.12, plus sign | `CHF+3.12` | `+CHF 3.12`, `+CHF\u{00A0}3.12` |
 | 1 | The grouping sizes come from the decimal pattern | `ml` INR 1234567.5 | `₹1,234,567.50` | `₹12,34,567.50` |
 | 1 | A symbol that ends with a combining mark counts as no letter | `kn` RON 12000, narrow symbol, compact | `ಲೀ 12ಸಾ`, `ಲೀ\u{00A0}12ಸಾ` | `ಲೀ12ಸಾ` |
 | 1 | The pattern of one currency is not read | `en-150` EUR 1234.5 | `€1,234.50` | `1,234.50 €`, `1,234.50\u{00A0}€` |
@@ -40,6 +41,7 @@ Every differing test is assigned to one cause. A string with invisible character
 - **`cf` keyword (6)**. `CurrencyFormatterPreferences` reads the numbering system and no other keyword, so `-u-cf-account` gives the standard format. With `CurrencySign::Accounting` set by the caller in place of the keyword, all 6 tests give the expected value.
 - **Name (3)**. The name constructors load the unit pattern with a default request, so every locale gets root's `{0} {1}`. `ro` has `{0} de {1}` for the count `other`, and `si` has `{1}{0}`. The draft [icu4x#9055](https://github.com/unicode-org/icu4x/pull/9055) is about this.
 - **Ties (2)**. ICU4X rounds the amount half-expand. The tests are 1.125 USD and, with the cash increment 0.05 of CAD, 0.125 CAD. The two other tie tests (1.375 and 0.375) pass: both modes round them up.
+- **Plus sign (2)**. In ICU4X the sign display is a setting of the input value. For a positive amount with a plus sign, ICU4X puts the sign in front of the positive pattern. UTS #35 puts it where the negative subpattern has the minus sign: after the symbol in `de-CH`, and after the right-to-left mark in `ar`. The two `en` tests with a plus sign pass.
 - **Grouping sizes (1)**. ICU4X groups a currency amount with the grouping sizes of the decimal pattern. `ml` has `#,##,##0.###` for decimals and `¤#,##0.00` for currencies. In the CLDR 49.0.0 JSON, 5 of 657 locales have other grouping sizes in the two patterns of their default numbering system: `ml`, `mr`, `or`, `ta`, `ta-LK`.
 - **Combining mark (1)**. The narrow symbol of RON in `kn` is `ಲೀ`: a letter (U+0CB2) and a combining mark (U+0CC0). UTS #35 counts a letter with its combining marks as a letter, so the pattern with the no-break space applies. ICU4X checks the last character alone, and its data generator has a TODO for this. The CLDR 49.0.0 JSON has 79 symbols that end this way, in 6 locales (63 in `brx`).
 - **Pattern of one currency (1)**. `en_150` has `<pattern>¤#,##0.00</pattern>` for EUR. ICU4X does not read the pattern of a currency ([icu4x#5480](https://github.com/unicode-org/icu4x/issues/5480)).
@@ -48,10 +50,7 @@ Every differing test is assigned to one cause. A string with invisible character
 
 ## Inputs without an ICU4X option
 
-`CurrencyFormatterOptions` has two fields on `main`: the sign (standard or accounting) and the usage (standard or cash). 10 tests need another one:
-
-- **Fraction or significant digits set by the call (6)**. For example `$12` for 12 USD with 0 fraction digits.
-- **A plus sign on a positive amount (4)**. For example `+$3.12`.
+6 tests set the number of fraction or significant digits, for example `$12` for 12 USD with 0 fraction digits. `CurrencyFormatter` sets the fraction digits from the currency, also when the input value has others, and `CurrencyFormatterOptions` has no field for them. Its two fields on `main` are the sign (standard or accounting) and the usage (standard or cash).
 
 ## 2.4.0 against `main`
 
@@ -96,7 +95,7 @@ Line is the line of `behaviours.tsv`. The value of the behaviour is from the des
 
 ## Found on the way
 
-- **The open ICU4X drafts.** With [icu4x#9055](https://github.com/unicode-org/icu4x/pull/9055) (`709be99191`) the 3 name tests pass: 155 of 178. [icu4x#9056](https://github.com/unicode-org/icu4x/pull/9056) (`a7ee7e886b`), on top of it, changes no test. On the flagged lines it changes two values, both where the spec can be read both ways: `km` CHF becomes the ICU4J value, and `id` IDR the behaviour's value.
+- **The open ICU4X drafts.** With [icu4x#9055](https://github.com/unicode-org/icu4x/pull/9055) (`709be99191`) the 3 name tests pass: 157 of 178. [icu4x#9056](https://github.com/unicode-org/icu4x/pull/9056) (`a7ee7e886b`), on top of it, changes no test. On the flagged lines it changes two values, both where the spec can be read both ways: `km` CHF becomes the ICU4J value, and `id` IDR the behaviour's value.
 - **`main` moved.** For this run, `executors/rust/main` moved from `cb3017dc17` to `b7d4019264` in a change of its own, because cash rounding is newer than the old commit. The two earlier reports were run at the old one. At the new one, `main` matches 24,536 of the 27,138 rows of `currency_fmt` (2.4.0: 24,388), and 7,059 of the 7,140 rows of `cldr_decimal_fmt` that it can run (2.4.0: 6,898).
 - **What the bulk currency data does not reach.** Four of the causes above show in no row of `currency_fmt`. It has no `cf` keyword and no EEK row. Its `ml`, `mr`, `or` and `ta` rows have only the amounts 1.2 and -1230.05, which are too small to show the grouping. Its 20 rows with a symbol that ends with a combining mark (`ne` NPR) match. It has no cash, precision or plus sign input either.
 - **What the behaviours do not reach.** The largest cause in the bulk data is compact rounding of small amounts: 0.0083 USD, or 1.2 in a currency without fraction digits ([currency_fmt_icu4x.md](currency_fmt_icu4x.md)). No behaviour test has such an amount.
@@ -104,7 +103,7 @@ Line is the line of `behaviours.tsv`. The value of the behaviour is from the des
 ## What this change adds
 
 - Data and generator: [testgen/icu79/currency/behaviours](../testgen/icu79/currency/behaviours), [currency_fmt_behaviours.py](../testgen/generators/currency_fmt_behaviours.py)
-- ICU4X executor code: [currencyfmt.rs](../executors/rust/src/currencyfmt.rs) runs both currency test types. It takes cash rounding, and reports the precision and sign options as unsupported.
+- ICU4X executor code: [currencyfmt.rs](../executors/rust/src/currencyfmt.rs) runs both currency test types. It takes cash rounding and the sign display, and reports the precision options as unsupported.
 - Schemas: [schema/currency_fmt_behaviours](../schema/currency_fmt_behaviours)
 - Small edits that register the test type
 
