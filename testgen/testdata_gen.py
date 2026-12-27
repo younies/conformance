@@ -9,6 +9,7 @@ from test_type import TestType, test_types
 from generators.cldr_decimal_fmt import CldrDecimalFmtGenerator
 from generators.collation import CollationGenerator
 from generators.currency_fmt import CurrencyFmtGenerator
+from generators.currency_fmt_behaviours import CurrencyFmtBehavioursGenerator
 from generators.datetime_fmt import DateTimeFmtGenerator
 from generators.localeDisplayNames import LocaleNamesGenerator
 from generators.likely_subtags import LikelySubtagsGenerator
@@ -77,6 +78,10 @@ def generate_versioned_data(version_info):
 
     if TestType.CURRENCY_FMT in args.test_types:
         generator = CurrencyFmtGenerator(icu_version, args.run_limit)
+        generator.process_test_data()
+
+    if TestType.CURRENCY_FMT_BEHAVIOURS in args.test_types:
+        generator = CurrencyFmtBehavioursGenerator(icu_version, args.run_limit)
         generator.process_test_data()
 
     ## DISABLED FOR NOW. Use new .js generator with Node version

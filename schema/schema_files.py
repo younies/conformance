@@ -3,6 +3,7 @@
 ALL_TEST_TYPES = ['cldr_decimal_fmt',
                   'collation',
                   'currency_fmt',
+                  'currency_fmt_behaviours',
                   'datetime_fmt',
                   'lang_names',
                   'likely_subtags',
@@ -18,6 +19,7 @@ TEST_FILE_TO_TEST_TYPE_MAP = {
     'cldr_decimal_fmt_test': 'cldr_decimal_fmt',
     'collation_test': 'collation',
     'currency_fmt_test': 'currency_fmt',
+    'currency_fmt_behaviours_test': 'currency_fmt_behaviours',
     'datetime_fmt_test_file': 'datetime_fmt',
     'datetime_fmt_test': 'datetime_fmt',
     'lang_names_test_file': 'lang_names',
@@ -80,6 +82,21 @@ SCHEMA_FILE_MAP = {
         "result_data": {
             "schema_file": "currency_fmt/result_schema.json",
             "prod_file": 'currency_fmt_test.json'
+        }
+    },
+
+    "currency_fmt_behaviours": {
+        "test_data": {
+            "schema_file": "currency_fmt_behaviours/test_schema.json",
+            'prod_file': 'currency_fmt_behaviours_test.json'
+        },
+        "verify_data": {
+            "schema_file": "currency_fmt_behaviours/verify_schema.json",
+            'prod_file': 'currency_fmt_behaviours_verify.json'
+        },
+        "result_data": {
+            "schema_file": "currency_fmt_behaviours/result_schema.json",
+            "prod_file": 'currency_fmt_behaviours_test.json'
         }
     },
 

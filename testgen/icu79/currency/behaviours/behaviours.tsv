@@ -1,0 +1,193 @@
+# behaviour_id	currency_display	locale	currency	format_length	number	locale_keyword_cf	locale_keyword_nu	currency_usage	precision	explicit_plus	append_iso	expected	ai_comment	status
+otherNumberingSystems__finance_fallback	symbol	ar_EG	EGP	standard	1234.5		finance					‏١٬٢٣٤٫٥٠ ج.م.‏		ok
+otherNumberingSystems__finance_fallback	symbol	hi	INR	standard	1234.5		finance					₹1,234.50		ok
+plussign__explicit_plus	symbol	en	USD	standard	3.12	none				yes		+$3.12		ok
+plussign__explicit_plus	symbol	ar	EGP	standard	3.12	none				yes		‏‎+3.12 ج.م.‏		ok
+plussign__minus_position	symbol	de_CH	CHF	standard	3.12	none				yes		CHF+3.12		ok
+currencydecimal__locale_override	symbol	fr_CH	CHF	standard	12.5							12.50 CHF		ok
+currencydecimal__locale_override	symbol	fr_CH	CHF	short	1200000							1.2 M CHF		ok
+currencydecimal__locale_override	name	fr_CH	CHF	standard	12.5							12.50 francs suisses		ok
+currencydecimal__regular_fallback	symbol	de	EUR	standard	12.5							12,50 €		ok
+currencygroup__locale_override	symbol	de_AT	EUR	standard	1234567.89							€ 1.234.567,89		ok
+currencygroup__locale_override	symbol	de_AT	EUR	short	12000							€ 12.000		ok
+currencygroup__regular_fallback	symbol	de	EUR	standard	1234567.89							1.234.567,89 €		ok
+Compact_Number_Formats__combining_marks	symbolNarrow	kn	RON	short	12000				default			ಲೀ 12ಸಾ		ok
+Compact_Number_Formats__type_selection	symbol	en	USD	short	120000				default			$120K		ok
+Compact_Number_Formats__type_selection	symbol	en	USD	short	1200000				default			$1.2M		ok
+Compact_Number_Formats__explicit_zero	symbol	ja	JPY	short	1200				default			￥1200	ICU4J writes no group separator in a four-digit amount when the compact pattern is 0. The spec asks for the normal format with its grouping separators. ICU4J gives that value with GroupingStrategy.AUTO.	implementation_issue
+Compact_Number_Formats__letter_left	symbol	en	XAF	short	123456				significant:3-3			FCFA 123K		ok
+Compact_Number_Formats__letter_left	code	en	USD	short	120000				default			USD 120K		ok
+Compact_Number_Formats__letter_left	symbol	en	USD	short	120000				default			$120K		ok
+Compact_Number_Formats__letter_right	symbol	km	CHF	short	12000				default			12 ពាន់CHF	ICU4J writes no space before the symbol, and currencySpacing asks for none here. The behaviour uses the alphaNextToNumber pattern, which has a no-break space. In the short pattern the symbol follows the abbreviation, not a 0, so step 4 of the spec can be read both ways.	spec_unclear
+Compact_Number_Formats__letter_right	symbol	km	KHR	short	12000				default			12 ពាន់៛		ok
+Compact_Number_Formats__no_alt_pattern	symbol	id	IDR	short	12000				default			Rp 12 rb	ICU4J puts a no-break space between the symbol and the number, as currencySpacing describes. The pattern has none, and the locale has no alphaNextToNumber pattern for this type. The spec still gives currencySpacing for implementations without the alphaNextToNumber patterns, and the two differ here.	spec_unclear
+Compact_Number_Formats__divisor	symbol	en	USD	short	1200				default			$1.2K		ok
+Compact_Number_Formats__divisor	symbol	en	USD	short	12000				default			$12K		ok
+Compact_Number_Formats__divisor	symbol	en	USD	short	120000				default			$120K		ok
+Compact_Number_Formats__divisor	symbol	ja	JPY	short	12000000				default			￥1200万		ok
+Compact_Number_Formats__substitution	symbol	pl	PLN	short	12000				default			12 tys. zł		ok
+Compact_Number_Formats__precision_significant	symbol	en	USD	short	123456				significant:4-4			$123.5K		ok
+Compact_Number_Formats__missing_type	symbol	en	USD	short	990				default			$990		ok
+Compact_Number_Formats__child_zero	symbol	de	EUR	short	1200				default			1200 €	ICU4J writes no group separator in a four-digit amount when the compact pattern is 0. The spec asks for the normal format with its grouping separators. ICU4J gives that value with GroupingStrategy.AUTO.	implementation_issue
+Compact_Number_Formats__zero_normal_pattern	symbol	de	EUR	short	12000				default			12.000 €		ok
+Compact_Number_Formats__zero_no_fraction	symbol	en	USD	short	12.01				default			$12		ok
+Compact_Number_Formats__normal_decimal	symbol	de	EUR	short	1200000				default			1,2 Mio. €		ok
+Currency_Formats__pattern_source	symbol	en	USD	standard	1234.5							$1,234.50		ok
+Currency_Formats__pattern_source	symbol	de	EUR	standard	1234.5							1.234,50 €		ok
+Currency_Formats__pattern_source	symbol	ml	INR	standard	1234567.5							₹1,234,567.50		ok
+standard-and-accounting-currency-format-types__standard_negative	symbol	en_US	USD	standard	-3.27	none						-$3.27		ok
+standard-and-accounting-currency-format-types__accounting_form	symbol	en_US	USD	standard	-3.27	account						($3.27)		ok
+standard-and-accounting-currency-format-types__accounting_form	code	en_US	USD	standard	-3.27	account						(USD 3.27)		ok
+standard-and-accounting-currency-format-types__accounting_form	symbol	de	EUR	standard	-3.27	account						-3,27 €		ok
+standard-and-accounting-currency-format-types__cf_keyword	symbol	en_US	USD	standard	-3.27	standard						-$3.27		ok
+standard-and-accounting-currency-format-types__cf_keyword	symbol	en_US	USD	standard	-3.27	account						($3.27)		ok
+the-altalphanexttonumber-pattern-variant__letter_next	symbol	en	XAF	standard	1234							FCFA 1,234		ok
+the-altalphanexttonumber-pattern-variant__letter_next	code	en	USD	standard	12.5							USD 12.50		ok
+the-altalphanexttonumber-pattern-variant__letter_next	symbol	km	CHF	standard	12.5							12.50 CHF		ok
+the-altalphanexttonumber-pattern-variant__other_character	symbol	en	USD	standard	12.5							$12.50		ok
+the-altalphanexttonumber-pattern-variant__other_character	symbol	en	CAD	standard	12.5							CA$12.50		ok
+the-altalphanexttonumber-pattern-variant__other_character	symbol	km	KHR	standard	12.5							12.50៛		ok
+the-altalphanexttonumber-pattern-variant__locale_data	symbol	en_ZA	ZAR	standard	12.5							R 12,50	ICU4J puts a no-break space between the symbol and the number, as currencySpacing describes. The alphaNextToNumber pattern of en_ZA has none. The spec still gives currencySpacing for implementations without the alphaNextToNumber patterns, and the two differ here.	spec_unclear
+the-altnocurrency-pattern-variant__no_symbol	noCurrency	en	USD	standard	1234.5	none						1,234.50		ok
+the-altnocurrency-pattern-variant__no_symbol	noCurrency	en	JPY	standard	1234.56	none						1,235		ok
+the-altnocurrency-pattern-variant__no_symbol	noCurrency	ta	INR	standard	1234567.5	none						 1,234,567.50	ICU4J removes the symbol from the currency pattern and keeps the no-break space next to it. The noCurrency pattern has no space.	implementation_issue
+the-altnocurrency-pattern-variant__no_symbol	noCurrency	fr	EUR	standard	-1234.5	account						(1 234,50 )	ICU4J removes the symbol from the currency pattern and keeps the no-break space next to it. The noCurrency pattern has no space.	implementation_issue
+the-altnocurrency-pattern-variant__compact_fallback	noCurrency	fr	EUR	short	12000	none						12 k 	ICU4J removes the symbol from the short currency pattern and keeps the no-break space next to it. The spec asks for the short decimal format.	implementation_issue
+combining-currency-symbols-and-iso-codes-currencypatternappendiso__append_pattern	symbol	en	USD	standard	1432						yes		ICU4J has no API for currencyPatternAppendISO.	not_implemented
+combining-currency-symbols-and-iso-codes-currencypatternappendiso__append_pattern	symbol	hi	USD	standard	1432						yes		ICU4J has no API for currencyPatternAppendISO.	not_implemented
+combining-currency-symbols-and-iso-codes-currencypatternappendiso__append_pattern	symbolNarrow	de	CAD	standard	1432						yes		ICU4J has no API for currencyPatternAppendISO.	not_implemented
+Number_Patterns__decimal_point	symbol	fr	EUR	standard	1234.567							1 234,57 €		ok
+Number_Patterns__thousands_separator	symbol	fr	EUR	standard	1234.567							1 234,57 €		ok
+Number_Patterns__zero_padding	symbol	fr	EUR	standard	0.5							0,50 €		ok
+Number_Patterns__zero_padding	symbol	ar_EG	EGP	standard	0.5							‏٠٫٥٠ ج.م.‏		ok
+Number_Patterns__no_padding	symbol	fr	EUR	standard	12.5							12,50 €		ok
+Number_Patterns__currency_sign	symbol	en	EUR	standard	1234.567							€1,234.57		ok
+Number_Patterns__currency_sign	symbol	fr	EUR	standard	1234.567							1 234,57 €		ok
+Number_Pattern_Examples__integer_digits	symbol	en	USD	standard	123456789012.25	none						$123,456,789,012.25		ok
+Number_Pattern_Examples__fraction_override	symbol	fr	JPY	standard	1234.567	none						1 235 JPY		ok
+Number_Pattern_Examples__fraction_override	symbol	fr	TND	standard	1234.5678	none						1 234,568 TND		ok
+Number_Pattern_Examples__bidi_marks	symbol	ar	EGP	standard	12.5	none						‏12.50 ج.م.‏		ok
+Number_Pattern_Examples__bidi_marks	symbol	fa	IRR	standard	1234	none						‎ریال ۱٬۲۳۴		ok
+Number_Pattern_Examples__bidi_marks	symbol	ar	EGP	standard	12.5	account						؜12.50 ج.م.‏		ok
+Special_Pattern_Characters__literal_text	symbol	en	USD	short	12000		none					$12K		ok
+Special_Pattern_Characters__localized_digits	symbol	ar_EG	EGP	standard	1234.5		none					‏١٬٢٣٤٫٥٠ ج.م.‏		ok
+Special_Pattern_Characters__localized_digits	symbol	ar_EG	EGP	standard	1234.5		latn					‏1,234.50 ج.م.‏		ok
+Special_Pattern_Characters__quoted_special	symbol	pl	PLN	short	12000		none					12 tys. zł		ok
+Number_Pattern_Character_Definitions__digit_zero	symbol	en	USD	standard	0.5	none				no		$0.50		ok
+Number_Pattern_Character_Definitions__optional_digit	symbol	en	USD	standard	12.5	none				no		$12.50		ok
+Number_Pattern_Character_Definitions__decimal_separator	symbol	de	EUR	standard	12.5	none				no		12,50 €		ok
+Number_Pattern_Character_Definitions__decimal_separator	symbol	fr_CH	CHF	standard	12.5	none				no		12.50 CHF		ok
+Number_Pattern_Character_Definitions__minus_sign	symbol	ar	EGP	standard	-12.5	none				no		‏‎-12.50 ج.م.‏		ok
+Number_Pattern_Character_Definitions__plus_for_minus	symbol	en	USD	standard	3.12	none				yes		+$3.12		ok
+Number_Pattern_Character_Definitions__group_separator	symbol	en	USD	standard	1234567.89	none				no		$1,234,567.89		ok
+Number_Pattern_Character_Definitions__group_separator	symbol	de_AT	EUR	standard	1234567.89	none				no		€ 1.234.567,89		ok
+Number_Pattern_Character_Definitions__grouping_position	symbol	hi	INR	standard	1234567.5	none				no		₹12,34,567.50		ok
+Number_Pattern_Character_Definitions__literal_e	symbol	hu	HUF	short	12000	none				no		12 E Ft		ok
+Number_Pattern_Character_Definitions__subpattern_boundary	symbol	de_CH	CHF	standard	-3.27	none				no		CHF-3.27		ok
+Number_Pattern_Character_Definitions__subpattern_boundary	symbol	fy	EUR	standard	-3.27	none				no		€ 3,27-		ok
+Number_Pattern_Character_Definitions__subpattern_boundary	symbol	en	USD	standard	-3.27	account				no		($3.27)		ok
+Number_Pattern_Character_Definitions__implicit_negative	symbol	en	USD	standard	-3.27	none				no		-$3.27		ok
+Number_Pattern_Character_Definitions__implicit_negative	symbol	sv	SEK	standard	-3.27	none				no		−3,27 kr		ok
+Number_Pattern_Character_Definitions__standard_symbol	symbol	en	CAD	standard	12	none				no		CA$12.00		ok
+Number_Pattern_Character_Definitions__iso_code	code	en	CAD	standard	12	none				no		CAD 12.00		ok
+Number_Pattern_Character_Definitions__iso_code	code	fr	CAD	standard	12	none				no		12,00 CAD		ok
+Number_Pattern_Character_Definitions__display_name	name	en	CAD	standard	5	none				no		5.00 Canadian dollars		ok
+Number_Pattern_Character_Definitions__display_name	name	en	ISK	standard	1	none				no		1 Icelandic króna		ok
+Number_Pattern_Character_Definitions__narrow_symbol	symbolNarrow	de	CAD	standard	12	none				no		12,00 $		ok
+Number_Pattern_Character_Definitions__narrow_symbol	symbolNarrow	ja	CNY	standard	12	none				no		￥12.00		ok
+Number_Pattern_Character_Definitions__monetary_separators	symbol	fr_CH	CHF	standard	12.5	none				no		12.50 CHF		ok
+Number_Pattern_Character_Definitions__monetary_separators	symbol	de_AT	EUR	standard	1234567.89	none				no		€ 1.234.567,89		ok
+Number_Pattern_Character_Definitions__sequence_fallback	symbolNarrow	en	XAF	standard	1234	none				no		FCFA 1,234		ok
+Number_Pattern_Character_Definitions__sequence_fallback	symbol	de	VED	standard	12.5	none				no		12,50 VED		ok
+Number_Pattern_Character_Definitions__quote	symbol	pl	PLN	short	12000	none				no		12 tys. zł		ok
+Number_Pattern_Character_Definitions__negative_as_is	symbol	en	USD	standard	-3.27	account				no		($3.27)		ok
+Number_Pattern_Character_Definitions__whitespace_kept	symbol	fr	EUR	standard	12.5	none				no		12,50 €		ok
+Number_Pattern_Character_Definitions__placement_before	symbol	en	USD	standard	12.5	none				no		$12.50		ok
+Number_Pattern_Character_Definitions__placement_after	symbol	de	EUR	standard	12.5	none				no		12,50 €		ok
+Sample_Patterns_and_Results__symbol_values	symbol	ar	EGP	standard	-12.5				default			‏‎-12.50 ج.م.‏		ok
+Sample_Patterns_and_Results__primary_grouping	symbol	en	USD	standard	1234567.89				default			$1,234,567.89		ok
+Sample_Patterns_and_Results__secondary_grouping	symbol	hi	INR	standard	123456789				default			₹12,34,56,789.00		ok
+Sample_Patterns_and_Results__decimals_from_data	symbol	en	JPY	standard	1234.56				default			¥1,235		ok
+Sample_Patterns_and_Results__decimals_from_data	symbol	en	KWD	standard	1234.5678				default			KWD 1,234.568		ok
+Sample_Patterns_and_Results__decimals_from_api	symbol	en	USD	standard	12				fraction:0-0			$12		ok
+Sample_Patterns_and_Results__decimals_from_api	symbol	en	JPY	standard	12.25				fraction:2-2			¥12.25		ok
+Sample_Patterns_and_Results__min_grouping_show	symbol	pl	PLN	standard	12345.5				default			12 345,50 zł		ok
+Sample_Patterns_and_Results__min_grouping_show	symbol	en	USD	standard	1234.5				default			$1,234.50		ok
+Sample_Patterns_and_Results__min_grouping_show	symbol	ee	GHS	standard	123456.5				default			GH₵123,456.50		ok
+Sample_Patterns_and_Results__min_grouping_suppress	symbol	pl	PLN	standard	1234.5				default			1234,50 zł		ok
+Sample_Patterns_and_Results__min_grouping_suppress	symbol	ee	GHS	standard	12345.5				default			GH₵12345.50		ok
+Rounding__increment_math	symbol	en	CAD	standard	1.23			cash				CA$1.25		ok
+Rounding__increment_math	symbol	en	CAD	standard	1.22			cash				CA$1.20		ok
+Rounding__half_even	symbol	en	USD	standard	1.125			standard				$1.12		ok
+Rounding__half_even	symbol	en	USD	standard	1.375			standard				$1.38		ok
+Rounding__half_even	symbol	en	CAD	standard	0.125			cash				CA$0.10		ok
+Rounding__half_even	symbol	en	CAD	standard	0.375			cash				CA$0.40		ok
+Currencies__symbol_by_code	symbol	en	USD	standard	12.5							$12.50		ok
+Currencies__symbol_by_code	symbol	en_CA	USD	standard	12.5							US$12.50		ok
+Currencies__old_codes	name	en	PTE	standard	12.5							12.50 Portuguese escudos		ok
+Currencies__narrow_fallback	symbolNarrow	en	XAF	standard	1234							FCFA 1,234		ok
+Currencies__code_fallback	symbol	de	VED	standard	12.5							12,50 VED		ok
+Currencies__code_fallback	symbolNarrow	de	VED	standard	12.5							12,50 VED		ok
+Currencies__iso_pattern	code	en	USD	standard	12.5							USD 12.50		ok
+formatting-currency-display-names-unitpattern__plural_count	name	ru	JPY	standard	1	none			default			1 японская иена		ok
+formatting-currency-display-names-unitpattern__plural_count	name	ru	JPY	standard	2	none			default			2 японские иены		ok
+formatting-currency-display-names-unitpattern__plural_count	name	ru	JPY	standard	5	none			default			5 японских иен		ok
+formatting-currency-display-names-unitpattern__plural_count	name	ru	RUB	standard	1.5	none			default			1,50 российского рубля		ok
+formatting-currency-display-names-unitpattern__unit_pattern_count	name	ro	JPY	standard	2	none			default			2 yeni japonezi		ok
+formatting-currency-display-names-unitpattern__unit_pattern_count	name	ro	JPY	standard	20	none			default			20 de yeni japonezi		ok
+formatting-currency-display-names-unitpattern__unit_pattern_other	name	si	LKR	standard	1	none			default			ශ්‍රී ලංකා රුපියල1.00		ok
+formatting-currency-display-names-unitpattern__unit_pattern_other	name	de	EUR	standard	12.5	none			default			12,50 Euro		ok
+formatting-currency-display-names-unitpattern__unit_pattern_position	name	en	USD	standard	12.5	none			default			12.50 US dollars		ok
+formatting-currency-display-names-unitpattern__unit_pattern_position	name	si	LKR	standard	5	none			default			ශ්‍රී ලංකා රුපියල5.00		ok
+formatting-currency-display-names-unitpattern__name_count	name	en	ISK	standard	1	none			default			1 Icelandic króna		ok
+formatting-currency-display-names-unitpattern__name_count	name	en	ISK	standard	2	none			default			2 Icelandic krónur		ok
+formatting-currency-display-names-unitpattern__name_other	name	fr	JPY	standard	1000000	none			default			1 000 000 yens japonais		ok
+formatting-currency-display-names-unitpattern__name_no_count	name	de	EUR	standard	12.5	none			default			12,50 Euro		ok
+formatting-currency-display-names-unitpattern__name_code	name	de	VED	standard	12.5	none			default			12,50 VED		ok
+formatting-currency-display-names-unitpattern__decimal_pattern	name	ml	INR	standard	1234567.5	none			default			12,34,567.50 ഇന്ത്യൻ രൂപ		ok
+formatting-currency-display-names-unitpattern__decimal_pattern	name	en	USD	standard	-3.27	account			default			-3.27 US dollars		ok
+formatting-currency-display-names-unitpattern__name_decimals	name	en	USD	standard	2	none			default			2.00 US dollars		ok
+formatting-currency-display-names-unitpattern__name_decimals	name	en	JPY	standard	1234.56	none			default			1,235 Japanese yen		ok
+formatting-currency-display-names-unitpattern__name_currency_decimal	name	fr_CH	CHF	standard	12.5	none			default			12.50 francs suisses		ok
+formatting-currency-display-names-unitpattern__name_decimals_api	name	en	USD	standard	2	none			fraction:0-0			2 US dollars		ok
+formatting-currency-display-names-unitpattern__substitution	name	en	ZWD	standard	1234	none			default			1,234 Zimbabwean dollars (1980–2008)		ok
+currency-boundary-spacing-currencyspacing__no_insertion	symbol	en_CA	USD	standard	12.5							US$12.50		ok
+currency-specific-decimal-and-grouping-overrides__decimal_override	symbol	et	EEK	standard	12345.5							12 345.50 kr		ok
+currency-specific-decimal-and-grouping-overrides__decimal_override	symbol	et	EEK	short	1200000							1.2 mln kr		ok
+currency-specific-decimal-and-grouping-overrides__decimal_override	symbol	pt_CV	CVE	standard	12345.5							12 345$50 ​		ok
+currency-specific-decimal-and-grouping-overrides__group_override	symbol	de_LU	LUF	standard	1234567							1,234,567 F		ok
+currency-specific-decimal-and-grouping-overrides__pattern_override	symbol	en_150	EUR	standard	1234.5							€1,234.50		ok
+currency-specific-decimal-and-grouping-overrides__symbols_fallback	symbol	et	EUR	standard	12345.5							12 345,50 €		ok
+currency-specific-decimal-and-grouping-overrides__symbols_fallback	symbol	en_150	USD	standard	1234.5							1,234.50 US$		ok
+currency-specific-decimal-and-grouping-overrides__chain_inheritance	symbol	pt_CV	PTE	standard	1234567.89							1,234,567$89 PTE		ok
+currency-codes-and-currency-amounts__locale_independent	symbol	bg	BGN	standard	1234.56							1234,56 лв.		ok
+currency-codes-and-currency-amounts__locale_independent	symbol	en	BGN	standard	1234.56							BGN 1,234.56		ok
+currency-codes-and-currency-amounts__same_in_locales	symbol	en	JPY	standard	1234.56							¥1,235		ok
+currency-codes-and-currency-amounts__same_in_locales	symbol	de	JPY	standard	1234.56							1.235 ¥		ok
+currency-codes-and-currency-amounts__override_format	symbol	en	KWD	standard	1234.5678							KWD 1,234.568		ok
+currency-fraction-digits-and-rounding-fractions__unlisted_currency	symbol	en	USD	standard	1.123			standard				$1.12		ok
+currency-fraction-digits-and-rounding-fractions__digits_minimum	symbol	en_US	USD	standard	1			standard				$1.00		ok
+currency-fraction-digits-and-rounding-fractions__digits_minimum	symbol	en	JPY	standard	1			standard				¥1		ok
+currency-fraction-digits-and-rounding-fractions__digits_minimum	symbol	en	KWD	standard	1			standard				KWD 1.000		ok
+currency-fraction-digits-and-rounding-fractions__digits_minimum	symbol	en	CLF	standard	1			standard				CLF 1.0000		ok
+currency-fraction-digits-and-rounding-fractions__digits_maximum	symbol	en_US	USD	standard	1.123			standard				$1.12		ok
+currency-fraction-digits-and-rounding-fractions__digits_maximum	symbol	en	JPY	standard	1234.56			standard				¥1,235		ok
+currency-fraction-digits-and-rounding-fractions__digits_maximum	symbol	en	KWD	standard	1.23456			standard				KWD 1.235		ok
+currency-fraction-digits-and-rounding-fractions__digits_maximum	symbol	en	CLF	standard	1.234567			standard				CLF 1.2346		ok
+currency-fraction-digits-and-rounding-fractions__cash_digits	symbol	en	CZK	standard	12.34			cash				CZK 12		ok
+currency-fraction-digits-and-rounding-fractions__cash_digits_default	symbol	en	KWD	standard	1.2346			cash				KWD 1.235		ok
+currency-fraction-digits-and-rounding-fractions__cash_rounding	symbol	en	CAD	standard	1.23			cash				CA$1.25		ok
+currency-fraction-digits-and-rounding-fractions__cash_rounding	symbol	en	DKK	standard	1.3			cash				DKK 1.5	ICU4J shows one fraction digit. The currency has 2 cash digits.	implementation_issue
+currency-fraction-digits-and-rounding-fractions__cash_rounding	symbol	en	HUF	standard	1233			cash				HUF 1,235.0	ICU4J shows one fraction digit. The currency has 0 cash digits.	implementation_issue
+currency-fraction-digits-and-rounding-fractions__cash_rounding	symbol	en	MRU	standard	1.33			cash				MRU 1.4	ICU4J shows one fraction digit. The currency has 2 cash digits.	implementation_issue
+currency-fraction-digits-and-rounding-fractions__cash_rounding_default	symbol	en	USD	standard	1.23			cash				$1.23		ok
+currency-fraction-digits-and-rounding-fractions__round_to_digits	symbol	en	CZK	standard	2.006			standard				CZK 2.01		ok
+Language_Plural_Rules__cardinal_forms	name	en	ISK	standard	1	none			default			1 Icelandic króna		ok
+Language_Plural_Rules__cardinal_forms	name	en	ISK	standard	2	none			default			2 Icelandic krónur		ok
+Language_Plural_Rules__other_category	name	ru	RUB	standard	1.5	none			default			1,50 российского рубля		ok
+Language_Plural_Rules__visible_digits	name	en	USD	standard	1	none			default			1.00 US dollars		ok
+Language_Plural_Rules__visible_digits	name	en	USD	standard	1	none			fraction:0-0			1 US dollar		ok
+Language_Plural_Rules__negative_numbers	name	en	ISK	standard	-1	none			default			-1 Icelandic króna		ok
+Language_Plural_Rules__no_keyword_effect	name	en	ISK	standard	1	account			default			1 Icelandic króna		ok
+Using_cardinals__select_form	name	en	ISK	standard	1							1 Icelandic króna		ok
+Using_cardinals__select_form	name	en	ISK	standard	2							2 Icelandic krónur		ok

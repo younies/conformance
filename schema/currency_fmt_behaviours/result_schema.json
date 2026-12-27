@@ -1,0 +1,49 @@
+{"$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/unicode/conformance/currency_fmt_behaviours_result_schema.json",
+ "title": "ICU Currency format behaviours result data description",
+ "description": "This documents the format of the output of the currency format tests from the CLDR currency behaviours",
+ "type": "object",
+ "properties": {
+   "test_type": {
+     "description": "The name of the test",
+     "const": "currency_fmt_behaviours"
+   },
+   "tests": {
+     "type": "array",
+     "items": {
+       "type": "object",
+       "additionalProperties": true,
+       "properties": {
+         "label": {
+           "description": "The line number of the test in the CLDR file, unique for the set of tests",
+           "type": "string"
+         },
+         "result": {
+           "description": "What was actually returned",
+           "type": "string"
+         },
+         "unsupported": {
+           "description": "Why the executor cannot run the test",
+           "type": "string"
+         },
+         "error": {
+           "type": "string",
+           "description": "what went wrong"
+         },
+         "error_type": {
+           "description": "The kind of error",
+           "type": "string"
+         },
+         "error_detail": {
+           "description": "More about the failure",
+           "type": ["object", "string"]
+         }
+       },
+       "required": [
+         "label"
+       ]
+     }
+   }
+ },
+ "required": ["tests", "test_type"]
+}

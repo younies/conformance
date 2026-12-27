@@ -1,0 +1,39 @@
+{"$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/unicode/conformance/currency_fmt_behaviours_verify_schema.json",
+ "title": "ICU Currency format behaviours verify data description",
+ "description": "This documents the format of the verify data of the currency format tests from the CLDR currency behaviours",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+   "test_type": {
+     "description": "The name of the test",
+     "const": "currency_fmt_behaviours"
+   },
+   "Test scenario": {
+     "type": "string",
+     "description": "Obsolete tag to be removed and replaced with test_type"
+   },
+   "verifications": {
+     "type": "array",
+     "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+         "label": {
+           "description": "The line number of the test in the CLDR file, unique for the set of tests",
+           "type": "string"
+         },
+         "verify": {
+           "description": "The expected value for the test result",
+           "type": "string"
+         }
+       },
+       "required": [
+         "label",
+         "verify"
+       ]
+     }
+   }
+ },
+ "required": ["test_type", "verifications"]
+}
