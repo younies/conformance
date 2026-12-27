@@ -5,7 +5,7 @@
 //! `notation` and `compactDisplay` options select one `CurrencyFormatter`
 //! constructor. `currencySign` and `currencyUsage` set its options.
 
-use fixed_decimal::Decimal;
+use fixed_decimal::{Decimal, SignDisplay};
 use icu::experimental::dimension::currency::formatter::{
     CurrencyFormatter, CurrencyFormatterPreferences,
 };
@@ -84,7 +84,7 @@ pub fn run_currency_fmt_test(json_obj: &Value) -> Result<Value, String> {
     };
 
     let input = json_obj["input"].as_str().unwrap_or("");
-    let value = match input.parse::<Decimal>() {
+    let mut value = match input.parse::<Decimal>() {
         Ok(value) => value,
         Err(e) => return Ok(error(label, "bad input", e.to_string(), json_obj)),
     };
@@ -100,8 +100,9 @@ pub fn run_currency_fmt_test(json_obj: &Value) -> Result<Value, String> {
         return Ok(unsupported(label, "roundingMode", json_obj));
     }
 
-    // CurrencyFormatter takes the number of fraction digits from the currency.
-    // It has no option for another number of fraction or significant digits.
+    // CurrencyFormatter sets the number of fraction digits from the currency,
+    // also when the input value has another number of them. It has no option
+    // for another number of fraction or significant digits.
     if options.minimum_fraction_digits.is_some()
         || options.maximum_fraction_digits.is_some()
         || options.minimum_significant_digits.is_some()
@@ -114,9 +115,19 @@ pub fn run_currency_fmt_test(json_obj: &Value) -> Result<Value, String> {
         ));
     }
 
-    // CurrencyFormatter has no option for the sign of a positive amount.
-    if !matches!(options.sign_display.as_deref(), None | Some("auto")) {
-        return Ok(unsupported(label, "signDisplay", json_obj));
+    // In ICU4X the sign display is a setting of the input value, as in the
+    // number_fmt executor.
+    let sign_display = match options.sign_display.as_deref() {
+        None => None,
+        Some("auto") => Some(SignDisplay::Auto),
+        Some("always") => Some(SignDisplay::Always),
+        Some("never") => Some(SignDisplay::Never),
+        Some("exceptZero") => Some(SignDisplay::ExceptZero),
+        Some("negative") => Some(SignDisplay::Negative),
+        Some(_) => return Ok(unsupported(label, "signDisplay", json_obj)),
+    };
+    if let Some(sign_display) = sign_display {
+        value.apply_sign_display(sign_display);
     }
 
     let accounting = match options.currency_sign.as_deref() {
